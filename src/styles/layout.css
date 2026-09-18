@@ -702,3 +702,18 @@
 }
 
 .demo-user-shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.demo-user-shortcuts>span{font-size:12px;font-weight:700;letter-spacing:.03em;color:#5d6f82;margin-right:4px}.demo-user-shortcuts button{border:1px solid #c9d7e6;background:#f7fbff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;color:#315c90;cursor:pointer}.demo-user-shortcuts button:hover{background:#edf5ff}@media(max-width:520px){.demo-user-shortcuts{gap:6px}.demo-user-shortcuts button{padding:5px 8px;font-size:11px}}
+
+/* ===================== PATIENT SEARCH (Admin + Doctor) ===================== */
+.patient-search{position:relative;margin-top:16px;width:min(460px,100%)}
+.patient-search-input-wrap{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #b9cbe0;border-radius:9px;padding:0 12px;min-height:44px}
+.patient-search-icon{font-size:14px;opacity:.7}
+.patient-search-input{flex:1;border:0;outline:0;font:14px var(--font-ui);color:#1b3048;padding:10px 0;background:transparent}
+.patient-search-clear{border:0;background:transparent;color:#7890a7;font-size:20px;line-height:1;padding:0 2px}
+.patient-search-results{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow-y:auto;background:#fff;border:1px solid #d6e0eb;border-radius:10px;box-shadow:0 14px 34px #07172533;padding:6px}
+.patient-search-empty{padding:14px;color:#7890a7;font-size:13px;text-align:center}
+.patient-search-result{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#1b3048}
+.patient-search-result:hover,.patient-search-result:focus{background:#eef4fb}
+.patient-search-result-name{font-weight:700;font-size:13px}
+.patient-search-result-meta{font-size:11px;color:#526c86}
+.patient-search-result-sub{font-size:11px;color:#7890a7}
+@media(max-width:600px){.patient-search{width:100%}}

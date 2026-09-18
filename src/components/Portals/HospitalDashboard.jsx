@@ -5,6 +5,7 @@ import { generateFHIRBundle } from "../../services/fhirExport.js";
 import { DEPARTMENTS, specialistsForDepartment } from "../../data/specialists.js";
 import HospitalAnalytics from "./HospitalAnalytics.jsx";
 import IntegrationSandbox from "./IntegrationSandbox.jsx";
+import PatientSearch from "../Shared/Patientsearch.jsx";
 import { useEscapeToClose } from "../../hooks/useEscapeToClose.js";
 
 const SEND_BACK_REASONS = [
@@ -76,6 +77,35 @@ export default function HospitalDashboard() {
   const avgWaitMinutes = activeWithSLA.length ? Math.round(activeWithSLA.reduce((sum, c) => sum + c.estimatedWaitMinutes, 0) / activeWithSLA.length) : 0;
 
   const scopedArchivedCases = archivedCases.filter(c => (c.hospitalId || 'H001') === myHospitalId);
+    // Search scope: everything the admin can see for their hospital —
+  // active queue, waiting, assigned, completed, and archived — so search
+  // works no matter which lifecycle stage a patient is currently in.
+  const searchableCases = useMemo(
+    () => [...hospitalCases, ...scopedArchivedCases],
+    [hospitalCases, scopedArchivedCases]
+  );
+
+  const handleSearchSelect = (row) => {
+    if (!row) return;
+    const isArchived = scopedArchivedCases.some((c) => c.id === row.id);
+    if (isArchived) {
+      setTab('bin');
+      setNotice(`Found in Recycle Bin: ${row.name} (${row.id})`);
+    } else if (row.status === 'WAITING_FOR_ARRIVAL') {
+      setTab('waiting');
+    } else if (['PENDING_ADMIN_REVIEW', 'REVIEW', 'PENDING_ADMIN_APPROVAL', 'NEEDS_CORRECTION'].includes(row.status)) {
+      setTab('active');
+      openReview(row);
+    } else if (row.status === 'ASSIGNMENT_PENDING') {
+      setTab('assignment');
+      setAssign(row);
+    } else if (row.status === 'ASSIGNED') {
+      setTab('assigned');
+    } else if (row.status === 'CONSULTATION_COMPLETED') {
+      setTab('completed');
+    }
+    window.setTimeout(() => setNotice(''), 3500);
+  };
   const shown = tab === 'waiting' ? waiting : tab === 'assignment' ? assignmentPending : tab === 'assigned' ? assigned : tab === 'completed' ? completedCases : tab === 'bin' ? scopedArchivedCases : activeWithSLA;
 
   // Real counts only — no fabricated statistics.
@@ -163,6 +193,7 @@ export default function HospitalDashboard() {
             🏥 Hospital-wide{myHospital ? ` — ${myHospital.hospitalName}` : ''}
           </button>
         </div>
+                <PatientSearch records={searchableCases} onSelect={handleSearchSelect} />
         <nav className="hospital-tabs">
           <Tab active={tab === 'active'} onClick={() => setTab('active')}>Pending Review <b>{active.length}</b></Tab>
           <Tab active={tab === 'assignment'} onClick={() => setTab('assignment')}>Assignment Pending <b>{assignmentPending.length}</b></Tab>

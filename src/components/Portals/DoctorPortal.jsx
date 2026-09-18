@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useDemo } from "../../context/DemoContext.jsx";
 import { SPECIALISTS } from "../../data/specialists.js";
 import { useEscapeToClose } from "../../hooks/useEscapeToClose.js";
+import PatientSearch from "../Shared/Patientsearch.jsx";
 
 const RANK = { HIGH: 0, MEDIUM: 1, NORMAL: 2 };
 const QUEUE_STATUSES = ["ASSIGNED", "IN_CONSULTATION"];
@@ -36,6 +37,12 @@ export default function DoctorPortal() {
   const completed = useMemo(() => myCases.filter((c) => c.status === "CONSULTATION_COMPLETED"), [myCases]);
   const waitingCount = myCases.filter((c) => c.status === "ASSIGNED").length;
   const highCount = activeQueue.filter((c) => c.priority === "HIGH").length;
+  
+  const handleSearchSelect = (row) => {
+    if (!row) return;
+    setOpenId(row.id);
+    if (row.status === "CONSULTATION_COMPLETED") setFilter("completed");
+  };
 
   const [filter, setFilter] = useState("all");
   const list = filter === "completed" ? completed
@@ -74,6 +81,7 @@ export default function DoctorPortal() {
         <div className="metric"><strong>{waitingCount}</strong><span>Waiting</span></div>
         <div className="metric"><strong>{completed.length}</strong><span>Completed</span></div>
       </section>
+            <PatientSearch records={myCases} onSelect={handleSearchSelect} placeholder="Search your patients by name, ID or mobile…" />
 
       {patient ? (
         <div className="physician-layout">
