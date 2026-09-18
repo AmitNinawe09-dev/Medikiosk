@@ -31,6 +31,7 @@ function matchesQuery(record, query) {
   }
 }
 
+
 export default function PatientSearch({ records = [], onSelect, placeholder = "Search patient by name, ID, mobile or ABHA ID…" }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
