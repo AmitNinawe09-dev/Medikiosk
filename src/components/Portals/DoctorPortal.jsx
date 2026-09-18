@@ -7,6 +7,7 @@ import PatientSearch from "../Shared/Patientsearch.jsx";
 const RANK = { HIGH: 0, MEDIUM: 1, NORMAL: 2 };
 const QUEUE_STATUSES = ["ASSIGNED", "IN_CONSULTATION"];
 
+
 function isAyush(patient) {
   return patient.careCategory === "AYURVEDA" || patient.department === "Ayurveda / Kayachikitsa" || (patient.mode || "").toLowerCase().includes("ayurveda") || (patient.mode || "").toLowerCase().includes("ayush");
 }
