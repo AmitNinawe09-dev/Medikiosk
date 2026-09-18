@@ -32,7 +32,7 @@ function matchesQuery(record, query) {
 }
 
 
-export default function PatientSearch({ records = [], onSelect, placeholder = "Search patient by name, ID, mobile or ABHA ID…" }) {
+export default function Patientsearch({ records = [], onSelect, placeholder = "Search patient by name, ID, mobile or ABHA ID…" }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const boxRef = useRef(null);
@@ -87,6 +87,7 @@ export default function PatientSearch({ records = [], onSelect, placeholder = "S
           <button type="button" className="patient-search-clear" aria-label="Clear search" onClick={() => { setQuery(""); setOpen(false); }}>×</button>
         )}
       </div>
+      
       {open && query && (
         <div className="patient-search-results" role="listbox">
           {results.length === 0 ? (

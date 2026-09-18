@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useDemo } from "../../context/DemoContext.jsx";
 import { SPECIALISTS } from "../../data/specialists.js";
 import { useEscapeToClose } from "../../hooks/useEscapeToClose.js";
-import PatientSearch from "../Shared/Patientsearch.jsx";
+import Patientsearch from "../Shared/Patientsearch.jsx";
 
 const RANK = { HIGH: 0, MEDIUM: 1, NORMAL: 2 };
 const QUEUE_STATUSES = ["ASSIGNED", "IN_CONSULTATION"];
