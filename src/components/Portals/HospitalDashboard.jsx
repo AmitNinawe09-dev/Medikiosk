@@ -5,7 +5,7 @@ import { generateFHIRBundle } from "../../services/fhirExport.js";
 import { DEPARTMENTS, specialistsForDepartment } from "../../data/specialists.js";
 import HospitalAnalytics from "./HospitalAnalytics.jsx";
 import IntegrationSandbox from "./IntegrationSandbox.jsx";
-import PatientSearch from "../Shared/Patientsearch.jsx";
+import PatientSearch from "../Shared/PatientSearch.jsx";
 import { useEscapeToClose } from "../../hooks/useEscapeToClose.js";
 
 const SEND_BACK_REASONS = [
